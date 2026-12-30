@@ -34,6 +34,14 @@ ColumnLayout {
     }
     onFitChanged: logFit()
     onAvailableHeightChanged: logFit()
+    Timer {
+        interval: 3000
+        running: true
+        onTriggered: {
+            root.logFit();
+            console.info(`[greeter] fit: later implicit heights=${Array.from(root.children).map(c => `${c.objectName || c.toString().split("(")[0]}:${Math.round(c.implicitHeight)}/${Math.round(c.height)}`).join(" ")} y=${Math.round(root.y)} parentH=${Math.round(root.parent?.height ?? -1)} mapped=${Math.round(root.mapToItem(null, 0, root.height).y)}`);
+        }
+    }
 
     Clock {
         Layout.alignment: Qt.AlignHCenter
