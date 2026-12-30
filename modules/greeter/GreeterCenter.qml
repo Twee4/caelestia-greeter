@@ -28,6 +28,13 @@ ColumnLayout {
 
     spacing: Tokens.spacing.largeIncreased
 
+    // TEMPORARY: numbers behind the fit-to-card scaling, to debug a layout that still overflows
+    function logFit(): void {
+        console.info(`[greeter] fit: screen=${lock.screen?.width}x${lock.screen?.height} box=${Math.round(availableHeight)} implicit=${Math.round(implicitHeight)} natural=${Math.round(naturalHeight)} actual=${Math.round(height)} fit=${fit.toFixed(2)} centerScale=${centerScale.toFixed(2)} children=${Array.from(children).map(c => Math.round(c.height)).join(",")}`);
+    }
+    onFitChanged: logFit()
+    onAvailableHeightChanged: logFit()
+
     Clock {
         Layout.alignment: Qt.AlignHCenter
         Layout.topMargin: Tokens.padding.large
