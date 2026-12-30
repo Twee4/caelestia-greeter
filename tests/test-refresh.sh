@@ -16,7 +16,7 @@ make_shell() {
     printf 'property Pam pam\n' > "$d/modules/lock/Lock.qml"
     printf 'const w = centerWidth * 0.8;\nx: inputField.placeholderWidth\n' > "$d/modules/lock/center/PasswordInput.qml"
     : > "$d/modules/lock/center/InputField.qml"
-    : > "$d/modules/lock/center/StateMessage.qml"
+    printf '    readonly property string stateMsg: {\n        return "x";\n    }\n' > "$d/modules/lock/center/StateMessage.qml"
     echo "shell entry" > "$d/shell.qml"
 }
 

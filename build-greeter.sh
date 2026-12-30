@@ -45,6 +45,11 @@ patch 's/const w = centerWidth \* 0\.8;/const w = Math.max(centerWidth * 0.8, in
 # ...and its measured width comes out slightly short of the rendered text
 patch 's/inputField\.placeholderWidth/(inputField.placeholderWidth * 1.1)/g' 'inputField\.placeholderWidth' "$new/modules/lock/center/PasswordInput.qml"
 
+# Caelestia prints "Num lock is ON" / "Caps lock is ON" / "Keyboard layout: ..." as a text line
+# above the password field; the greeter shows the lock keys as symbols (LockKeys.qml) and the
+# layout in its own indicator instead, so that line is switched off (errors still show)
+patch 's/readonly property string stateMsg: {/readonly property string stateMsg: ""\n\n    readonly property string unusedStateMsg: {/' 'readonly property string stateMsg: {' "$new/modules/lock/center/StateMessage.qml"
+
 cp -r "$overlay/modules/greeter" "$new/modules/"
 install -m 644 "$overlay/shell.qml" "$overlay/hyprland.lua" "$new/"
 

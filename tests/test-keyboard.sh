@@ -18,7 +18,13 @@ check_contains "the surface shows the indicator" 'KeyboardLayout {' "$(cat "$roo
 check_contains "the indicator hides with a single layout" 'visible: layoutCount > 1' "$(cat "$root/modules/greeter/KeyboardLayout.qml")"
 check_contains "switching uses hyprctl" '"hyprctl", "switchxkblayout", "all", "next"' "$(cat "$root/modules/greeter/KeyboardLayout.qml")"
 
-for f in "$root"/modules/greeter/KeyboardLayout.qml "$root"/modules/greeter/GreeterSurface.qml; do
+lock_keys=$(cat "$root/modules/greeter/LockKeys.qml")
+check_contains "Num Lock has a symbol" 'visible: Hypr.numLock' "$lock_keys"
+check_contains "Caps Lock has a symbol" 'visible: Hypr.capsLock' "$lock_keys"
+check_contains "the surface shows the lock keys next to the power buttons" 'LockKeys {}' "$(cat "$root/modules/greeter/GreeterSurface.qml")"
+check_contains "the center scales to fit the card" 'scale: fit' "$(cat "$root/modules/greeter/GreeterCenter.qml")"
+
+for f in "$root"/modules/greeter/KeyboardLayout.qml "$root"/modules/greeter/GreeterSurface.qml "$root"/modules/greeter/GreeterCenter.qml "$root"/modules/greeter/LockKeys.qml; do
     o=$(tr -cd '{' < "$f" | wc -c); c=$(tr -cd '}' < "$f" | wc -c)
     check "braces balance in $(basename "$f")" "$o" "$c"
 done

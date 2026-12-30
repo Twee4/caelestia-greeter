@@ -247,23 +247,31 @@ PanelWindow {
             GreeterCenter {
                 id: center
 
-                Layout.alignment: Qt.AlignHCenter
                 Layout.preferredWidth: Math.max(implicitWidth, centerWidth)
+                availableHeight: content.height
                 lock: root
             }
         }
     }
 
-    // CAELESTIA_GREETER_POWER=0 hides the power buttons
-    PowerButtons {
+    // Bottom-right corner: Num/Caps Lock symbols, then the power buttons
+    RowLayout {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: Tokens.padding.extraLargeIncreased
 
-        visible: root.primary && !["0", "false", "no"].includes((Quickshell.env("CAELESTIA_GREETER_POWER") ?? "").toLowerCase())
+        visible: root.primary
         // Fades in with the card, and out when logging in
         opacity: content.opacity
-        auth: root.pam
+        spacing: Tokens.spacing.large
+
+        LockKeys {}
+
+        // CAELESTIA_GREETER_POWER=0 hides the power buttons
+        PowerButtons {
+            visible: !["0", "false", "no"].includes((Quickshell.env("CAELESTIA_GREETER_POWER") ?? "").toLowerCase())
+            auth: root.pam
+        }
     }
 
     // Only shown when local.lua gives the keyboard more than one layout

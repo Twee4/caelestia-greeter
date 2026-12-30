@@ -10,12 +10,21 @@ ColumnLayout {
     id: root
 
     required property var lock
+    // Height of the card's inside; when the column is taller than that (small or short screens,
+    // an extra row like the session picker) the whole column is scaled down to fit
+    property real availableHeight
+    readonly property real naturalHeight: implicitHeight - stateMessage.implicitHeight + Math.max(stateMessage.implicitHeight, Math.round(40 * centerScale))
+    readonly property real fit: availableHeight > 0 && naturalHeight > availableHeight ? availableHeight / naturalHeight : 1
     readonly property real centerScale: Math.min(1, (lock.screen?.height ?? 1440) / 1440)
     readonly property int centerWidth: Tokens.sizes.lock.centerWidth * centerScale
 
     Layout.preferredWidth: centerWidth
     Layout.fillWidth: false
-    Layout.fillHeight: true
+    // Fills the card while it fits; otherwise it keeps its own height and is centred and scaled
+    Layout.fillHeight: fit >= 1
+    Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+    scale: fit
+    transformOrigin: Item.Center
 
     spacing: Tokens.spacing.largeIncreased
 
@@ -50,6 +59,8 @@ ColumnLayout {
     }
 
     StateMessage {
+        id: stateMessage
+
         Layout.fillWidth: true
         pam: root.lock.pam
     }

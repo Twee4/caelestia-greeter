@@ -109,6 +109,9 @@ to switch to the next one; `options` can add a shortcut such as Alt+Shift). With
 the indicator is hidden. Caelestia's own message about Caps Lock / Num Lock / a non-default layout
 is shown above the password field as on the lock screen.
 
+Num Lock and Caps Lock show as small symbols bottom-right, next to the power buttons, while they
+are on (Caps Lock in the accent colour). Caelestia's text line for them is switched off.
+
 Other Hyprland options are in `hyprland.lua`. Num Lock is on by default (`numlock_by_default`);
 set it to `false` there if you don't want that.
 
