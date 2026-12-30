@@ -19,6 +19,9 @@ PanelWindow {
     required property GreetAuth pam
     required property bool primary
 
+    // Read by Caelestia's PasswordInput (it ignores key presses while this is true)
+    readonly property alias unlocking: exitAnim.running
+
     contentItem.Config.screen: screen.name
     contentItem.Tokens.screen: screen.name
 

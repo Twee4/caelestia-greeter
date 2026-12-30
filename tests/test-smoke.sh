@@ -26,6 +26,13 @@ check_contains "a config that fails to load is reported" "FAILED" "$out"
 check_contains "with the reason" "is not installed" "$out"
 check_contains "and exit 1" "exit=1" "$out"
 
+# What a caelestia-shell 2.7 produced before the greeter was adapted: the config loads, but
+# the screen is broken
+out=$(smoke 'echo "  INFO: Launching config"; echo "  WARN scene: @modules/greeter/GreeterSurface.qml[221:-1]: ReferenceError: Colours is not defined"')
+check_contains "a config that loads but is broken is reported" "FAILED" "$out"
+check_contains "with the error" "Colours is not defined" "$out"
+check_contains "and exit 1 (broken screen)" "exit=1" "$out"
+
 out=$(env -u WAYLAND_DISPLAY PATH="$tmp/bin:$PATH" CAELESTIA_GREETER_DIR="$tmp/etc" sh "$root/smoke-test.sh" 2 2>&1; echo "exit=$?")
 check_contains "without a Wayland session it says so" "Wayland session" "$out"
 check_contains "with exit 2" "exit=2" "$out"

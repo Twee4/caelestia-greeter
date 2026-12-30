@@ -20,9 +20,13 @@ mkdir -p "$cache"
 out=$(timeout "$seconds" env -u XDG_STATE_HOME -u XDG_DATA_HOME -u XDG_CONFIG_HOME \
     HOME="$home" XDG_CACHE_HOME="$cache" qs -p "$dir/shell.qml" 2>&1)
 
-if printf '%s\n' "$out" | grep -q 'Failed to load configuration'; then
-    echo "smoke-test: FAILED, the greeter does not load:" >&2
-    printf '%s\n' "$out" | grep -E 'ERROR|caused by' >&2
+# Besides a configuration that does not load at all, a caelestia-shell that moved or renamed
+# something the greeter uses shows up as errors like "Colours is not defined" while the
+# screen comes up broken.
+problems='Failed to load configuration|ReferenceError|is not a type|is not installed'
+if printf '%s\n' "$out" | grep -Eq "$problems"; then
+    echo "smoke-test: FAILED, the greeter does not load properly:" >&2
+    printf '%s\n' "$out" | grep -E "ERROR|caused by|$problems" | sort -u | head -20 >&2
     exit 1
 fi
 

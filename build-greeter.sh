@@ -47,6 +47,27 @@ patch 's/inputField\.placeholderWidth/(inputField.placeholderWidth * 1.1)/g' 'in
 
 cp -r "$overlay/modules/greeter" "$new/modules/"
 install -m 644 "$overlay/shell.qml" "$overlay/hyprland.lua" "$new/"
+
+# adapt_scheme FILE...: caelestia-shell 2.7 moved Colours and Wallpapers out of services/ into
+# the Caelestia.Scheme module, dropped the m3 prefix from the palette names (m3onSurface ->
+# onSurface) and moved the transparency settings to Tokens. Our files are written for 2.6;
+# this rewrites them for 2.7. It can be run twice on the same file without further change.
+adapt_scheme() {
+    for f in "$@"; do
+        sed -i -E \
+            -e 's/(Colours\.t?[pP]alette\.)m3/\1/g' \
+            -e 's/Qt\.alpha\(Colours\.palette\.shadow,/Qt.alpha("black",/g' \
+            -e 's/Colours\.transparency/Tokens.transparency/g' "$f"
+        if grep -qE 'Colours\.|Wallpapers\.' "$f" && ! grep -q '^import Caelestia\.Scheme' "$f"; then
+            sed -i '0,/^import /s//import Caelestia.Scheme\nimport /' "$f"
+        fi
+    done
+}
+
+# 2.7 has no services/Colours.qml any more (it is in the Caelestia.Scheme plugin)
+if [ ! -f "$new/services/Colours.qml" ]; then
+    adapt_scheme "$new"/modules/greeter/*.qml
+fi
 if [ -f "$overlay/local.lua" ]; then
     install -m 644 "$overlay/local.lua" "$new/local.lua"
 fi
