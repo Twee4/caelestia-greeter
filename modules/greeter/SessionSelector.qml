@@ -12,13 +12,15 @@ StyledRect {
     required property real centerScale
     required property GreetAuth auth
 
-    readonly property real iconSize: Math.round(16 * centerScale)
+    // Sizes follow the screen but never get as small as the rest of the column's scale
+    readonly property real size: Math.max(0.9, centerScale)
+    readonly property real iconSize: Math.round(22 * size)
 
     visible: auth.sessions.length > 1
     color: Colours.tPalette.m3surfaceContainerHighest
     radius: Tokens.rounding.extraLarge
-    implicitWidth: row.implicitWidth + Tokens.padding.medium * 2
-    implicitHeight: row.implicitHeight + Math.round(Tokens.padding.medium / 2) * 2
+    implicitWidth: row.implicitWidth + Tokens.padding.large * 2
+    implicitHeight: row.implicitHeight + Tokens.padding.medium * 2
 
     RowLayout {
         id: row
@@ -43,7 +45,7 @@ StyledRect {
             animate: true
             text: root.auth.currentSession?.name ?? ""
             color: Colours.palette.m3onSurface
-            font: Tokens.font.title.builders.medium.scale(root.centerScale * 0.75).build()
+            font: Tokens.font.title.builders.medium.scale(root.size * 0.95).build()
         }
 
         MaterialIcon {
@@ -73,7 +75,7 @@ StyledRect {
 
         text: qsTr("↑ ↓ or scroll to change session")
         color: Colours.palette.m3onSurfaceVariant
-        font: Tokens.font.title.builders.medium.scale(root.centerScale * 0.55).build()
+        font: Tokens.font.title.builders.medium.scale(root.size * 0.6).build()
         opacity: hover.hovered ? 1 : 0
 
         Behavior on opacity {

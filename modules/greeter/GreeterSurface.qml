@@ -198,7 +198,9 @@ PanelWindow {
 
         readonly property int size: lockIcon.implicitHeight + Tokens.padding.large * 4
         readonly property int radius: size / 4 * Tokens.rounding.scale
-        readonly property real fullHeight: (root.screen?.height ?? 0) * Tokens.sizes.lock.heightMult
+        // Caelestia's card height, or taller when the column needs more room (the session picker
+        // adds a row), up to most of the screen; GreeterCenter only scales down beyond that
+        readonly property real fullHeight: Math.min((root.screen?.height ?? 0) * 0.94, Math.max((root.screen?.height ?? 0) * Tokens.sizes.lock.heightMult, center.naturalHeight + center.breathingRoom + Tokens.padding.extraLargeIncreased))
         readonly property real fullWidth: Math.max(center.implicitWidth, center.centerWidth) + Tokens.padding.extraLargeIncreased * 3
 
         anchors.centerIn: parent

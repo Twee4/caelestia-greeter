@@ -30,21 +30,6 @@ ColumnLayout {
 
     spacing: Tokens.spacing.largeIncreased
 
-    // TEMPORARY: numbers behind the fit-to-card scaling, to debug a layout that still overflows
-    function logFit(): void {
-        console.info(`[greeter] fit: screen=${lock.screen?.width}x${lock.screen?.height} box=${Math.round(availableHeight)} implicit=${Math.round(implicitHeight)} natural=${Math.round(naturalHeight)} actual=${Math.round(height)} fit=${fit.toFixed(2)} centerScale=${centerScale.toFixed(2)} children=${Array.from(children).map(c => Math.round(c.height)).join(",")}`);
-    }
-    onFitChanged: logFit()
-    onAvailableHeightChanged: logFit()
-    Timer {
-        interval: 3000
-        running: true
-        onTriggered: {
-            root.logFit();
-            console.info(`[greeter] fit: later implicit heights=${Array.from(root.children).map(c => `${c.objectName || c.toString().split("(")[0]}:${Math.round(c.implicitHeight)}/${Math.round(c.height)}`).join(" ")} y=${Math.round(root.y)} parentH=${Math.round(root.parent?.height ?? -1)} mapped=${Math.round(root.mapToItem(null, 0, root.height).y)}`);
-        }
-    }
-
     Clock {
         Layout.alignment: Qt.AlignHCenter
         Layout.topMargin: Tokens.padding.large
