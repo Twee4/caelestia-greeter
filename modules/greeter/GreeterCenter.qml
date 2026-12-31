@@ -71,6 +71,9 @@ ColumnLayout {
         id: sessionSelector
 
         Layout.alignment: Qt.AlignHCenter
+        // Closer to the password field: removes one of the two column gaps around the (mostly
+        // empty) message line between them; error messages still fit in the line
+        Layout.topMargin: -Tokens.spacing.largeIncreased
         // The column is taller than its box on small screens; without a minimum the layout
         // squeezes this to zero height and it disappears
         Layout.minimumWidth: implicitWidth
